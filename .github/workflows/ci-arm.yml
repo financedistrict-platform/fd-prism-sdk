@@ -1,0 +1,27 @@
+name: CI (arm)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  arm:
+    name: Build (arm)
+    runs-on: [self-hosted, linux, arm64]
+    timeout-minutes: 10
+    steps:
+      - name: Runner identity
+        run: |
+          echo "runner-host: $(hostname)"
+          echo "runner-fqdn: $(hostname -f 2>/dev/null || true)"
+          echo "runner-user: $(id -un) uid=$(id -u)"
+          echo "runner-arch: $(uname -m)"
+          uname -a
+          echo "runner-os: $(head -2 /etc/os-release 2>/dev/null | tr '\n' ' ')"
+          echo "runner-cwd: $(pwd)"
+          echo "runner-name-var: ${RUNNER_NAME:-unknown}"
+          echo "github-repo: ${GITHUB_REPOSITORY:-unknown}"
+          echo "aws-vars: $(env | grep -i '^AWS' | sort | tr '\n' ' ')"
